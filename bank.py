@@ -119,3 +119,4 @@ while True:
     elif choice == "5":
         show_transactions()
     elif choice == "6":
+        print("Transaction Done")
