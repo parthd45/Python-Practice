@@ -119,7 +119,3 @@ while True:
     elif choice == "5":
         show_transactions()
     elif choice == "6":
-        print("Thank you for using the Bank Account Management System!")
-        break
-    else:
-        print("Invalid choice. Please try again.")
