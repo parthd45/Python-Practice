@@ -1,61 +1,82 @@
-# Easy (8 Marks)
-# Q1. Create a Product class with constructor. (4 Marks)
-# - Product Name
-# - Product ID
-# - Product Price
-# Q2. Create an object using runtime input and display product details. (4 Marks)
-# Moderate (20 Marks)
-# Q3. Implement Getter and Setter methods for product price using encapsulation. (4 Marks)
-
-# Q4. Calculate a 15% discount on the product price using a method. (4 Marks)
-
-# Q5. Create a Store container class to store multiple products. (4 Marks)
-
-# Q6. Handle invalid product prices using Exception Handling. The price must not be negative. (4 Marks)
-
-# Q7. Use the datetime module to store and display the purchase date. (4 Marks)
-# Difficult (12 Marks)
-# Q8. Create a discount.py module for discount calculation and import it into main.py. (4 Marks)
-
-# Q9. Implement Product and PremiumProduct inheritance and override the discount calculation method. Premium products receive a 25% discount. (4 Marks)
-
-# Q10. Create a thread for report generation using sleep() and join(). (4 Marks)
 import time
 import datetime
 import threading
 import discount
+
+# Q1. Class and constructor
 class Product:
     def __init__(self,pname,pid,pprice):
         self.pname=pname
         self.pid=pid
-        self.set_pprice(pprice)
+        self.__pprice(pprice)
         self.date=datetime.date.today()
+
+    # Q3 and Q6. Setter and exception
     def set_pprice(self,pprice):
         if pprice<0:
-            raise ValueError("Invalid Number")
+            raise ValueError("Enter Valid Amount:")
         self.__pprice=pprice
+    # Q3. Getter
     def get_pprice(self):
         return self.__pprice
+
+    # Q4. Discount calculation
     def calculate_discount(self):
-        return discount.calculate_discount(self.get_pprice())
+        return discount.calculate_discount(self.get_price())
+
+    # Q2 and Q7. Display details and date
     def display(self):
-        print("Product Name:",self.pname)
-        print("Product Id:",self.pid)
-        print("Product Price:",self.get_pprice())
-        print("Discount:",self.calculate_discount())
-        print("Price After Discount:",self.get_pprice()-self.calculate_discount())
-        print("Today Date:",self.date)
-def report():
-    print("Generating Report....") 
-    time.sleep(3)
-    s1.display()       
+        print("Product Name: ",self.pname)
+        print("Product Id: ",self.pid)
+        print("Product price: ",self.get_pprice())
+        print("Discount: ",self.calculate_discount())
+        print("After Discount: ",self.get_pprice()-self.calculate_discount())
+        print("Today Date: ",self.date)
+
+
+# Q5. Container class
+class Store:
+    def __init__(self):
+        self.products=[]
+    def add_product(self,p):
+        self.add_product.appen(p)
+    def display(self):
+        for p in self.products:
+            p.display()
+            print()        
+# Q9. Inheritance and method overriding
+class PremiumProduct(Product):
+    def calculate_discount(self):
+        return self.get_pprice*0.25
+
+
+# Q10. Report generation
+def report(self):
+    print("Genratin Report....")
+    time.sleep(4)
+    st.display()
 try:
+    # First product
     name=input("Enter Product Name: ")
-    pid=int(input("Enter Product ID: "))
-    price=int(input("Enter Product Price: "))
-    s1=Product(name,pid,price)
+    id=int(input("Enter Product ID: "))
+    Price=int(input("Enter Product Price: "))
+    s1=Product(name,id,Price)
+
+    # Second product
+    name2=input("Enter Premium Product Name: ")
+    id2=int(input("Enter Premium Product ID: "))
+    Price2=int(input("Enter Premium Product Price: "))
+    s2=PremiumProduct(name2,id2,Price2)
+
+    # Q5. Store objects in container
+    st=Store()
+    st.add_product(s1)
+    st.add_product(s2)
+
+    # Q10. Threading
     t1=threading.Thread(target=report)
     t1.start()
     t1.join()
+
 except ValueError as e:
-    print(e)   
+    print(e)
